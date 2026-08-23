@@ -1,0 +1,31 @@
+{
+  "name": "playwright-practice",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test:practice": "npx playwright test --project=practice",
+    "test:practice:headed": "npx playwright test --headed --project=practice",
+    "test:practice:debug": "npx playwright test --debug --project=practice",
+    "test:saucedemo": "npx playwright test --project=saucedemo",
+    "test:saucedemo:headed": "npx playwright test --headed --project=saucedemo",
+    "test:saucedemo:debug": "npx playwright test --debug --project=saucedemo",
+    "test:api": "npx playwright test --project=api",
+    "test:api:headed": "npx playwright test --headed --project=api",
+    "test:api:debug": "npx playwright test --debug --project=api",
+    "test:bookingOnline": "npx playwright test --project=bookingOnline",
+    "test:bookingOnline:headed": "npx playwright test --headed --project=bookingOnline",
+    "test:bookingOnline:debug": "npx playwright test --debug --project=bookingOnline",
+    "test:report": "npx playwright show-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^26.0.1"
+  },
+  "dependencies": {
+    "zod": "^4.4.3"
+  }
+}
