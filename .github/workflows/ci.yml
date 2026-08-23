@@ -9,4 +9,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4    
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright
+        run: npx playwright install --with-deps
+
+      - name: Run Tests
+        run: npx playwright test
+        env:
+          TEST_USERNAME_PRACTICE: ${{ secrets.TEST_USERNAME_PRACTICE }}
+          TEST_PASSWORD_PRACTICE: ${{ secrets.TEST_PASSWORD_PRACTICE }}
+          TEST_USERNAME_SAUCEDEMO: ${{ secrets.TEST_USERNAME_SAUCEDEMO }}
+          TEST_PASSWORD_SAUCEDEMO: ${{ secrets.TEST_PASSWORD_SAUCEDEMO }}
+          TEST_USERNAME_BOOKER: ${{ secrets.TEST_USERNAME_BOOKER }}
+          TEST_PASSWORD_BOOKER: ${{ secrets.TEST_PASSWORD_BOOKER }}
+          TEST_USERNAME_BOOKINGONLINE_ADMIN: ${{ secrets.TEST_USERNAME_BOOKINGONLINE_ADMIN }}
+          TEST_PASSWORD_BOOKINGONLINE_ADMIN: ${{ secrets.TEST_PASSWORD_BOOKINGONLINE_ADMIN }}  
