@@ -4,7 +4,7 @@ import { createRestfulBookerData, invalidID } from '../../testData/restfulBooker
 import { bookingSchema } from '../../schemas/bookingSchema';
 
 test.describe('Booking API', () => {
-    test('GET /booking returns list of bookings', async ({ request }) => {
+    test('GET /booking returns list of bookings', { tag: '@smoke'}, async ({ request }) => {
         const response = await request.get('/booking');
 
         expect(response.status()).toBe(200);
@@ -15,7 +15,7 @@ test.describe('Booking API', () => {
         expect(bookings[0]).toHaveProperty('bookingid');
     });
 
-    test('GET /booking/:id returns booking details', async ({request}) => {   
+    test('GET /booking/:id returns booking details', { tag: '@smoke'}, async ({request}) => {   
         const listResponse = await request.get('/booking');
         const bookings = await listResponse.json()
         const bookingId = bookings[0].bookingid;
@@ -28,7 +28,7 @@ test.describe('Booking API', () => {
         expect(typeof bookingItem.totalprice).toBe('number');
     });
 
-    test('GET /booking/:id returns booking details (Checks JSON Schema)', async ({request}) => {   
+    test('GET /booking/:id returns booking details (Checks JSON Schema)', { tag: '@smoke'}, async ({request}) => {   
         const listResponse = await request.get('/booking');
         const bookings = await listResponse.json()
         const bookingId = bookings[0].bookingid;

@@ -2,7 +2,8 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '0 7,19 * * *'
+    - cron: '0 7 * * *'
+    - cron: '0 19 * * *'
 
 jobs:
   test:
@@ -23,8 +24,22 @@ jobs:
       - name: Install Playwright
         run: npx playwright install --with-deps
 
-      - name: Run Tests
-        run: npx playwright test
+      - name: Run Tests (push or 7:00 scheduled smoke)
+        if: github.event_name == 'push' || github.event.schedule == '0 7 * * *'
+        run: npx playwright test --grep @smoke
+        env:
+          TEST_USERNAME_PRACTICE: ${{ secrets.TEST_USERNAME_PRACTICE }}
+          TEST_PASSWORD_PRACTICE: ${{ secrets.TEST_PASSWORD_PRACTICE }}
+          TEST_USERNAME_SAUCEDEMO: ${{ secrets.TEST_USERNAME_SAUCEDEMO }}
+          TEST_PASSWORD_SAUCEDEMO: ${{ secrets.TEST_PASSWORD_SAUCEDEMO }}
+          TEST_USERNAME_BOOKER: ${{ secrets.TEST_USERNAME_BOOKER }}
+          TEST_PASSWORD_BOOKER: ${{ secrets.TEST_PASSWORD_BOOKER }}
+          TEST_USERNAME_BOOKINGONLINE_ADMIN: ${{ secrets.TEST_USERNAME_BOOKINGONLINE_ADMIN }}
+          TEST_PASSWORD_BOOKINGONLINE_ADMIN: ${{ secrets.TEST_PASSWORD_BOOKINGONLINE_ADMIN }}
+
+      - name: Run Tests Regress (19:00 scheduled)
+        if: github.event.schedule == '0 19 * * *'
+        run: npx playwright test 
         env:
           TEST_USERNAME_PRACTICE: ${{ secrets.TEST_USERNAME_PRACTICE }}
           TEST_PASSWORD_PRACTICE: ${{ secrets.TEST_PASSWORD_PRACTICE }}
