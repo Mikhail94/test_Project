@@ -15,8 +15,8 @@ const MS_PER_DAY = 86400000;
 
 function randomFutureDate(maxDaysAhead = 1000): Date {
     const daysOffset = Math.floor(Date.now() / 1000) % maxDaysAhead;
-    return new Date(Date.now() + daysOffset * MS_PER_DAY)
-};
+    return new Date(Date.now() + daysOffset * MS_PER_DAY);
+}
 
 export function createBookingData(overrides: BookingOverrides = {}) {
     const checkinDate = randomFutureDate();

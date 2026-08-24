@@ -1,5 +1,5 @@
 import { test as base, expect } from '@playwright/test';
-import { LoginPagePractice } from '../pageObjects/LoginPage';
+import { LoginPagePractice } from '../pageObjects/LoginPagePractice';
 import { SaucedemoLoginPage } from '../pageObjects/SaucedemoLoginPage';
 import { SaucedemoItemsPage } from '../pageObjects/SaucedemoItemsPage';
 import { USERS_PRACTICE } from '../testData/users';
@@ -70,7 +70,7 @@ export const testApiFixtures = testMyFixtures.extend<ApiFixtures, WorkerFixtures
             lastname: `Dow${Date.now()}`,
         });
         const createResponse = await request.post('/api/booking', {
-            data: data,
+            data,
         });
         expect(createResponse.ok()).toBe(true);
         await use(data);

@@ -1,5 +1,5 @@
 import { testMyFixtures as test } from '../../fixtures/fixtures';
-import { LoginPageMessagesPractice } from '../../pageObjects/LoginPage';
+import { LoginPageMessagesPractice } from '../../pageObjects/LoginPagePractice';
 import { USERS_PRACTICE } from '../../testData/users';
 
 const invalidCredsParameters = [
@@ -53,13 +53,13 @@ test.describe('log in practice', () => {
 //     })
 
 //     test('should login successfully with valid credentials', async () => {
-//         await loginPage.login('student', 'Password123');    
+//         await loginPage.login('student', 'Password123');
 //         await loginPage.expectLoginSuccess(LoginPageMessages.SUCCESS);
-//     }) 
+//     })
 
 //     test('should show error with invalid username', async () => {
 //         await loginPage.login('wronguser', 'Password123');
-//         await loginPage.expectLoginError(LoginPageMessages.INVALID_USERNAME);        
+//         await loginPage.expectLoginError(LoginPageMessages.INVALID_USERNAME);
 //     })
 
 //     test('should show error with invalid password', async () => {
