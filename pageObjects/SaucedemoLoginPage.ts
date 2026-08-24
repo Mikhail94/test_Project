@@ -1,8 +1,7 @@
 import { Page, Locator, expect } from '@playwright/test';
 import { BasePage } from './BasePage';
 
-export class SaucedemoLoginPage extends BasePage {    
-
+export class SaucedemoLoginPage extends BasePage {
     private readonly successURL = '/inventory.html';
 
     private readonly usernameField: Locator;
@@ -20,7 +19,7 @@ export class SaucedemoLoginPage extends BasePage {
         await this.navigateTo('/');
     }
 
-    async login( user: {username:string, password: string} ): Promise<void> {        
+    async login(user: { username:string, password: string }): Promise<void> {
         await this.usernameField.fill(user.username);
         await this.passwordField.fill(user.password);
         await this.loginButton.click();

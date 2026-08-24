@@ -1,4 +1,4 @@
-import { test as base, expect} from '@playwright/test';
+import { test as base, expect } from '@playwright/test';
 import { LoginPagePractice } from '../pageObjects/LoginPage';
 import { SaucedemoLoginPage } from '../pageObjects/SaucedemoLoginPage';
 import { SaucedemoItemsPage } from '../pageObjects/SaucedemoItemsPage';
@@ -20,80 +20,77 @@ type WorkerFixtures = {
     bookerAuthToken: string;
 }
 
-export const testMyFixtures = base.extend<MyFixtures> ({
-    loginPagePractice: async({page}, use) => {
+export const testMyFixtures = base.extend<MyFixtures>({
+    loginPagePractice: async ({ page }, use) => {
         const loginPage = new LoginPagePractice(page);
         await loginPage.open();
         await use(loginPage);
     },
-    loggedInPagePractice: async({loginPagePractice}, use) => {
+
+    loggedInPagePractice: async ({ loginPagePractice }, use) => {
         await loginPagePractice.login(USERS_PRACTICE.valid);
         await use(loginPagePractice);
     },
 
-    saucedemoLoginPage: async({page}, use) => {
+    saucedemoLoginPage: async ({ page }, use) => {
         const saucedemoLoginPage = new SaucedemoLoginPage(page);
         await saucedemoLoginPage.open();
         await use(saucedemoLoginPage);
     },
 
-    saucedemoItemsPage: async({ page }, use) => {
+    saucedemoItemsPage: async ({ page }, use) => {
         const saucedemoItemsPage = new SaucedemoItemsPage(page);
         await saucedemoItemsPage.open();
         await use(saucedemoItemsPage);
-    }
-})
+    },
+});
 
-export const testApiFixtures = testMyFixtures.extend<ApiFixtures, WorkerFixtures> ({
+export const testApiFixtures = testMyFixtures.extend<ApiFixtures, WorkerFixtures>({
     bookerAuthToken: [
-        async({ playwright }, use, workerInfo) => {
-            console.log(`LOGIN happened on worker ${workerInfo.workerIndex}`);
+        async ({ playwright }, use) => {
+            // Worker-scoped: token is fetched once per worker, not once per test.
+            // Verified experimentally via workerIndex logging + --workers=1 run.
             const apiContext = await playwright.request.newContext({
                 baseURL: 'https://restful-booker.herokuapp.com',
             });
-        const response = await apiContext.post('/auth', {
-            data: { username: 'admin', password: 'password123' }
-        });               
-        const { token } = await response.json();
-        console.log(token);
-        console.log('LOGIN happened')
-        await use(token);
-        await apiContext.dispose();
-    },
-    { scope: 'worker' }
+            const response = await apiContext.post('/auth', {
+                data: { username: 'admin', password: 'password123' },
+            });
+            const { token } = await response.json();
+            await use(token);
+            await apiContext.dispose();
+        },
+        { scope: 'worker' },
     ],
 
-    createBookingOnline: async({ request }, use) => {
-        const uniqueName = `john${Date.now()}`    
+    createBookingOnline: async ({ request }, use) => {
+        const uniqueName = `john${Date.now()}`;
         const data = createBookingData({
             firstname: uniqueName,
             lastname: `Dow${Date.now()}`,
         });
         const createResponse = await request.post('/api/booking', {
-            data: data
+            data: data,
         });
         expect(createResponse.ok()).toBe(true);
         await use(data);
+
         const reservationsResponse = await request.get('/api/message');
         const reservationsBody = await reservationsResponse.json();
         const reservations = reservationsBody.messages;
-        const reservation = reservations.find((r: {name: string, id: number}) => r.name === `${data.firstname} ${data.lastname}`);        
+        const reservation = reservations.find(
+            (r: { name: string; id: number }) => r.name === `${data.firstname} ${data.lastname}`
+        );
+
         if (!reservation) {
             console.log(`Didn't find reservation with name "${data.firstname} ${data.lastname}"`);
             return;
         }
-        try {      
-        await request.delete(`/api/message/${reservation.id}`);
-        } catch(error) {
+
+        try {
+            await request.delete(`/api/message/${reservation.id}`);
+        } catch (error) {
             console.error(`Can't remove reservation with id: ${reservation.id}:`, error);
-        };
+        }
     },
-})
-
-
-
-
-
-
-
-
+});

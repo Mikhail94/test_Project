@@ -19,7 +19,7 @@ export class LoginPagePractice extends BasePage {
     private readonly logoutButton: Locator;
 
     constructor(page: Page) {
-        super(page)
+        super(page);
         this.usernameInput = page.locator('#username');
         this.passwordInput = page.locator('#password');
         this.submitButton = page.locator('#submit');
@@ -32,7 +32,7 @@ export class LoginPagePractice extends BasePage {
         await this.navigateTo(this.path);
     }
 
-    async login( user: {username: string, password: string}): Promise<void> {
+    async login(user: { username: string; password: string }): Promise<void> {
         await this.usernameInput.fill(user.username);
         await this.passwordInput.fill(user.password);
         await this.submitButton.click();
@@ -57,6 +57,3 @@ export class LoginPagePractice extends BasePage {
         await expect(this.page).toHaveURL(`${this.path}`);
     }
 }
-
-
-

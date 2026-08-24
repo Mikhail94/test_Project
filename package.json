@@ -1,7 +1,12 @@
 {
   "name": "playwright-practice",
   "version": "1.0.0",
-  "main": "index.js",
+  "description": "Playwright + TypeScript test automation framework: UI, API, visual regression, CI/CD",
+  "author": "Mikhail94",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test:practice": "npx playwright test --project=practice",
     "test:practice:headed": "npx playwright test --headed --project=practice",
@@ -18,9 +23,6 @@
     "test:report": "npx playwright show-report"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
   "devDependencies": {
     "@playwright/test": "^1.61.1",
     "@types/node": "^26.0.1"

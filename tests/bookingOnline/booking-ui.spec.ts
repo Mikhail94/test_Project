@@ -2,7 +2,7 @@ import { expect } from '@playwright/test';
 import { testApiFixtures as test } from '../../fixtures/fixtures';
 
 test.describe('booking apartments', () => {
-    test('booking created via API appears in admin UI', async({ page, createBookingOnline }) => {
+    test('booking created via API appears in admin UI', async ({ page, createBookingOnline }) => {
         await page.goto('/admin/message');
         await expect(page.getByText(`${createBookingOnline.firstname} ${createBookingOnline.lastname}`)).toBeVisible();
     });
@@ -62,19 +62,12 @@ test.describe('Front Page visual tests', () => {
             .locator('.col-md-6')
             .filter({ hasText: 'Check Out' })
             .locator('input');
-        await checkOutInput.waitFor({ state: 'visible' });        
+        await checkOutInput.waitFor({ state: 'visible' });
 
         await expect(checkAvailabilityBlock).toHaveScreenshot('check-availability-block.png', {
             animations: 'disabled',
             maxDiffPixelRatio: 0.01,
             mask: [checkInInput, checkOutInput],
         });
-    });    
+    });
 });
-
-
-
-
-
-
-

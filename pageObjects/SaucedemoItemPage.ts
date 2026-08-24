@@ -13,11 +13,11 @@ export class SaucedemoItemPage extends BasePage {
         this.addedItemBadge = page.locator('.shopping_cart_badge');
     }
 
-    async addItemToCart(): Promise<void>{
+    async addItemToCart(): Promise<void> {
         await this.addCartButton.click();
         await expect(this.removeButton).toBeVisible();
         await expect(this.addedItemBadge).toBeVisible();
-    }    
+    }
 
     async expectCartCount(count: string): Promise<void> {
         await expect(this.addedItemBadge).toHaveText(count);

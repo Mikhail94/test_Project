@@ -18,56 +18,28 @@ const invalidCredsParameters = [
         testCreds: USERS_PRACTICE.emptyUsername,
         errorMessage: LoginPageMessagesPractice.INVALID_USERNAME,
     },
-]
+];
 
 test.describe('log in practice', () => {
-    test('should login successfully with valid credentials', async ({loginPagePractice}) => {
-        await loginPagePractice.login(USERS_PRACTICE.valid);    
+    test('should login successfully with valid credentials', async ({ loginPagePractice }) => {
+        await loginPagePractice.login(USERS_PRACTICE.valid);
         await loginPagePractice.expectLoginSuccess(LoginPageMessagesPractice.SUCCESS);
-    }) 
+    });
 
-    test('should log out', async ({loggedInPagePractice}) => {
+    test('should log out', async ({ loggedInPagePractice }) => {
         await loggedInPagePractice.logout();
         await loggedInPagePractice.expectLoggedOut();
-    })
+    });
 
-    for ( const { testName, testCreds, errorMessage } of invalidCredsParameters ) {
-        test(`should show error with ${testName}`, async ({loginPagePractice}) => {
+    for (const { testName, testCreds, errorMessage } of invalidCredsParameters) {
+        test(`should show error with ${testName}`, async ({ loginPagePractice }) => {
             await loginPagePractice.login(testCreds);
             await loginPagePractice.expectLoginError(errorMessage);
-        })
+        });
     }
-})
+});
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+///////////////////////// the another type to write the sute and case ////////////////////
 
 // import { test } from '@playwright/test';
 // // import { test } from '../fixtures/fixtures';
@@ -95,4 +67,3 @@ test.describe('log in practice', () => {
 //         await loginPage.expectLoginError(LoginPageMessages.INVALID_PASSWORD);
 //     })
 // })
-

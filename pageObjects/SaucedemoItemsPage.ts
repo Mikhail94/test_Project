@@ -2,10 +2,8 @@ import { Page, Locator, expect } from '@playwright/test';
 import { BasePage } from './BasePage';
 import { SaucedemoItemPage } from './SaucedemoItemPage';
 
-export class SaucedemoItemsPage extends BasePage {    
-
+export class SaucedemoItemsPage extends BasePage {
     private readonly itemsPageURL = '/inventory.html';
-
     private readonly itemTitle: Locator;
 
     constructor(page: Page) {

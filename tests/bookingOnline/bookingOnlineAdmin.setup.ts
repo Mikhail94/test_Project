@@ -5,13 +5,15 @@ import { chromium } from '@playwright/test';
 const adminAuthFile = '.auth/admin.json';
 
 setup('authenticate as admin via API', async () => {
-    // 1. логинимся через API — токен приходит в теле
+    // 1. Log in via API — token comes back in the response body
     const context = await apiRequest.newContext({
         baseURL: 'https://automationintesting.online',
     });
     const response = await context.post('/api/auth/login', {
-        data: { username: USER_BOOKINGONLINE_ADMIN.valid.username, 
-                password: USER_BOOKINGONLINE_ADMIN.valid.password },
+        data: {
+            username: USER_BOOKINGONLINE_ADMIN.valid.username,
+            password: USER_BOOKINGONLINE_ADMIN.valid.password,
+        },
     });
     expect(response.ok()).toBe(true);
 
@@ -19,7 +21,7 @@ setup('authenticate as admin via API', async () => {
     expect(token).toBeTruthy();
     await context.dispose();
 
-    // 2. открываем браузерный контекст и кладём токен как куку
+    // 2. Open a browser context and set the token as a cookie
     const browser = await chromium.launch();
     const browserContext = await browser.newContext();
     await browserContext.addCookies([
@@ -31,7 +33,7 @@ setup('authenticate as admin via API', async () => {
         },
     ]);
 
-    // 3. сохраняем state с этой кукой
+    // 3. Save the storage state with this cookie
     await browserContext.storageState({ path: adminAuthFile });
     await browser.close();
 });
