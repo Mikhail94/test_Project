@@ -2,6 +2,7 @@ import { test as base, expect } from '@playwright/test';
 import { LoginPagePractice } from '../pageObjects/LoginPagePractice';
 import { SaucedemoLoginPage } from '../pageObjects/SaucedemoLoginPage';
 import { SaucedemoItemsPage } from '../pageObjects/SaucedemoItemsPage';
+import { SaucedemoCartPage } from '../pageObjects/SaucedemoCartPage';
 import { USERS_PRACTICE } from '../testData/users';
 import { createBookingData } from '../testData/bookingOnlineFactory';
 
@@ -10,6 +11,7 @@ type MyFixtures = {
     loggedInPagePractice: LoginPagePractice;
     saucedemoLoginPage: SaucedemoLoginPage;
     saucedemoItemsPage: SaucedemoItemsPage;
+    saucedemoCartPage: SaucedemoCartPage;
 }
 
 type ApiFixtures = {
@@ -42,6 +44,10 @@ export const testMyFixtures = base.extend<MyFixtures>({
         const saucedemoItemsPage = new SaucedemoItemsPage(page);
         await saucedemoItemsPage.open();
         await use(saucedemoItemsPage);
+    },
+
+    saucedemoCartPage: async ({ page }, use) => {
+        await use(new SaucedemoCartPage(page));
     },
 });
 
