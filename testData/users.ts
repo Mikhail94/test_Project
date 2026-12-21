@@ -21,6 +21,9 @@ export const USERS_PRACTICE = {
 export const USER_SAUCEDEMO = {
     get valid() {
         return { username: ENV.TEST_USERNAME_SAUCEDEMO, password: ENV.TEST_PASSWORD_SAUCEDEMO };
+    },
+    get lockedOut() {
+        return { username: 'locked_out_user', password: ENV.TEST_PASSWORD_SAUCEDEMO };
     }
 };
 

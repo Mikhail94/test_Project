@@ -17,7 +17,9 @@ setup('authenticate as admin via API', async () => {
     });
     expect(response.ok()).toBe(true);
 
-    const { token } = await response.json();
+    // The site now returns the token as a Set-Cookie header, not in the response body.
+    const apiState = await context.storageState();
+    const token = apiState.cookies.find((cookie) => cookie.name === 'token')?.value;
     expect(token).toBeTruthy();
     await context.dispose();
 
